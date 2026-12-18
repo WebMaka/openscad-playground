@@ -142,6 +142,8 @@ function ParameterInput({param, value, className, style, dark, handleChange}: {p
               value={value || param.initial}
               showButtons
               size={5}
+      			  minFractionDigits={0}
+			        maxFractionDigits={5}  
               onValueChange={(e) => handleChange(param.name, e.value)}
             />
           )}
