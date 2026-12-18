@@ -185,6 +185,9 @@ export class Model {
         s.currentRunLogs = undefined;
         s.error = undefined;
         s.is2D = undefined;
+        
+        s.view.collapsedCustomizerTabs = undefined;  // Re-seed collapsed groups for new file
+        
         console.log('Opened file:', path);
       }
     })) {
@@ -239,6 +242,13 @@ export class Model {
       this.mutate(s => {
         s.lastCheckerRun = checkerRun;
         s.parameterSet = checkerRun?.parameterSet;
+        
+        // Start with all group tabs closed
+        if (s.view.collapsedCustomizerTabs === undefined && checkerRun?.parameterSet) {
+			    s.view.collapsedCustomizerTabs =
+			    [...new Set(checkerRun.parameterSet.parameters.map(p => p.group))];
+		    }
+        
         s.checkingSyntax = false;
       });
     } catch (err) {
