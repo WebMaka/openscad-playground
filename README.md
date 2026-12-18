@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This is a CUSTOMIZED FORK of OpenSCAD Playground, with optimizations for supporting CageMaker PRCG.
+
 # OpenSCAD Playground
 
 [Open the Demo](https://ochafik.com/openscad2)
